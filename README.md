@@ -1,15 +1,37 @@
-# Shahnur's Portfolio (React + Vite)
+# Shahnur Islam — Full-Stack Developer Portfolio
 
-A modern, responsive developer portfolio built with **React** and **Vite**, structured cleanly so content, styling, and backend/database integrations (such as **Neon Postgres**) can be modified or extended easily.
+[![Live Demo](https://img.shields.io/badge/Live_Demo-shahnur07--portfolio.vercel.app-6366f1?style=for-the-badge&logo=vercel&logoColor=white)](https://shahnur07-portfolio.vercel.app/)
+[![React](https://img.shields.io/badge/React-18-20232a?style=for-the-badge&logo=react&logoColor=61dafb)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-0f172a?style=for-the-badge&logo=tailwindcss&logoColor=38bdf8)](https://tailwindcss.com/)
 
-![Portfolio Preview](./public/preview.png)
+A modern, responsive full-stack developer portfolio built with **React**, **Vite**, and **Tailwind CSS**. Designed with an **Aurora Obsidian** dark aesthetic, the site pairs a custom interactive HTML5 Canvas circuit background with a modular, data-driven architecture that is ready to scale from static local data to a serverless **Neon Postgres** backend.
 
-## Features
+### Live Site: [https://shahnur07-portfolio.vercel.app/](https://shahnur07-portfolio.vercel.app/)
 
-- **Component-Based Architecture**: Modular React components (`Navbar`, `Hero`, `About`, `Projects`, `Contact`, `Footer`, `BackToTop`, `ScrollProgress`)
-- **Centralized Content Data**: Edit profile details, skills, social links, and projects from a single file (`src/data/portfolioData.js`)
-- **Interactive UI**: Category-filtered skills matrix, typewriter hero title, scroll-spy active navigation, copy-to-clipboard email button, and scroll-reveal animations
-- **Ready for Backend / Neon Integration**: `src/services/portfolioService.js` works out of the box with local data + FormSubmit and automatically switches to custom API endpoints when `VITE_PORTFOLIO_API_URL` or `VITE_CONTACT_API_URL` are provided in `.env`
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 18, JavaScript (ES6+), HTML5 Canvas API |
+| **Styling & UI** | Tailwind CSS, Custom CSS Variables, Lucide Icons, Intersection Observer Reveal Animations |
+| **Contact & Messaging** | Web3Forms REST API (with honeypot spam protection), Direct WhatsApp (`wa.me`) Deep Link |
+| **Build & Hosting** | Vite, Vercel (CI/CD via GitHub) |
+| **Optional Backend** | Serverless API endpoints + Neon PostgreSQL (`VITE_PORTFOLIO_API_URL`, `VITE_CONTACT_API_URL`) |
+
+---
+
+## Key Features
+
+- **Interactive Signal-Grid Canvas (`DeveloperBackground.jsx`)**: Custom HTML5 Canvas simulation rendering autonomous orthogonal data packets, cursor-reactive grid illumination, and click-triggered pulse waves.
+- **Modular Component Architecture**: Clean separation across `Navbar`, `Hero`, `About`, `Projects`, `Contact`, `Footer`, `ScrollProgress`, `BackToTop`, and `Reveal`.
+- **Single-Source Content Management**: Update personal details, skill tags, social profiles, and project showcases from one centralized file (`src/data/portfolioData.js`).
+- **Low-Latency Contact & Direct Chat**: Submits form inquiries asynchronously via **Web3Forms** with client-side validation, timeout handling, one-click clipboard copy for email/phone, and direct **WhatsApp** messaging.
+- **Backend / Neon Postgres Ready**: `src/services/portfolioService.js` operates out of the box with local data and automatically switches to live API endpoints when `VITE_PORTFOLIO_API_URL` or `VITE_CONTACT_API_URL` are configured.
+
+---
 
 ## Project Structure
 
@@ -17,7 +39,7 @@ A modern, responsive developer portfolio built with **React** and **Vite**, stru
 Portfolio/
 ├── public/
 │   ├── favicon.png
-│   └── preview.png
+│   └── favicon.svg
 ├── src/
 │   ├── assets/
 │   │   ├── favicon.png
@@ -26,6 +48,7 @@ Portfolio/
 │   │   ├── About.jsx
 │   │   ├── BackToTop.jsx
 │   │   ├── Contact.jsx
+│   │   ├── DeveloperBackground.jsx
 │   │   ├── Footer.jsx
 │   │   ├── Hero.jsx
 │   │   ├── Icons.jsx
@@ -49,39 +72,3 @@ Portfolio/
 ├── index.html
 ├── package.json
 └── vite.config.js
-```
-
-## Getting Started
-
-1. **Install dependencies**:
-   ```bash
-   npm install
-   ```
-
-2. **Start the development server**:
-   ```bash
-   npm run dev
-   ```
-
-3. **Build for production**:
-   ```bash
-   npm run build
-   ```
-
-4. **Preview the production build locally**:
-   ```bash
-   npm run preview
-   ```
-
-## Zipping to Share With Another Account (Important)
-
-When zipping this folder to upload or transfer:
-- **Exclude** `node_modules/` and `dist/` (they are large and regenerated via `npm install` and `npm run build`).
-- Keep `package.json`, `package-lock.json`, `index.html`, `vite.config.js`, `.env.example`, `public/`, and `src/`.
-
-## Connecting Neon Postgres Later
-
-Because browser-side React apps must not expose database connection strings (`DATABASE_URL`), connect Neon through a small server/serverless API (for example Vercel Functions, Netlify Functions, or an Express API):
-1. Create endpoints such as `GET /api/portfolio` (reading `projects` and `skills` from Neon) and `POST /api/contact` (saving messages to Neon).
-2. Set `VITE_PORTFOLIO_API_URL` and `VITE_CONTACT_API_URL` in `.env` (see `.env.example`).
-3. `src/services/portfolioService.js` will automatically use those endpoints without requiring component rewrites.
