@@ -1,64 +1,87 @@
-# 🚀 Shahnur's Portfolio
+# Shahnur's Portfolio (React + Vite)
 
-Welcome to my personal portfolio website! This is a modern, responsive web portfolio showcasing my skills, projects, and experience as a front-end developer.
+A modern, responsive developer portfolio built with **React** and **Vite**, structured cleanly so content, styling, and backend/database integrations (such as **Neon Postgres**) can be modified or extended easily.
 
-![Portfolio Preview](./image/preview.png)
+![Portfolio Preview](./public/preview.png)
 
-## 🌟 Features
+## Features
 
-- **Responsive Design**: Optimized for desktop, tablet, and mobile devices
-- **Smooth Animations**: Engaging hover effects and scroll animations
-- **Interactive Navigation**: Sticky nav with blur effects and active state highlighting
-- **Contact Form**: Functional form with email integration
-- **Skill Showcase**: Animated skill cards with icons
-- **Project Gallery**: Display of recent projects with links
-- **Dark Theme**: Modern dark gradient background
+- **Component-Based Architecture**: Modular React components (`Navbar`, `Hero`, `About`, `Projects`, `Contact`, `Footer`, `BackToTop`, `ScrollProgress`)
+- **Centralized Content Data**: Edit profile details, skills, social links, and projects from a single file (`src/data/portfolioData.js`)
+- **Interactive UI**: Category-filtered skills matrix, typewriter hero title, scroll-spy active navigation, copy-to-clipboard email button, and scroll-reveal animations
+- **Ready for Backend / Neon Integration**: `src/services/portfolioService.js` works out of the box with local data + FormSubmit and automatically switches to custom API endpoints when `VITE_PORTFOLIO_API_URL` or `VITE_CONTACT_API_URL` are provided in `.env`
 
-## 🛠️ Technologies Used
+## Project Structure
 
-- **HTML5**: Semantic markup
-- **CSS3**: Advanced styling with animations and media queries
-- **JavaScript**: Interactive features and form handling
-- **Font Awesome**: Icons for skills and social links
-- **EmailJS**: Contact form email sending
+```text
+Portfolio/
+├── public/
+│   ├── favicon.png
+│   └── preview.png
+├── src/
+│   ├── assets/
+│   │   ├── favicon.png
+│   │   └── myimage.JPG
+│   ├── components/
+│   │   ├── About.jsx
+│   │   ├── BackToTop.jsx
+│   │   ├── Contact.jsx
+│   │   ├── Footer.jsx
+│   │   ├── Hero.jsx
+│   │   ├── Icons.jsx
+│   │   ├── Navbar.jsx
+│   │   ├── Projects.jsx
+│   │   ├── Reveal.jsx
+│   │   └── ScrollProgress.jsx
+│   ├── data/
+│   │   └── portfolioData.js
+│   ├── hooks/
+│   │   ├── useScrollState.js
+│   │   └── useTypewriter.js
+│   ├── services/
+│   │   └── portfolioService.js
+│   ├── styles/
+│   │   └── index.css
+│   ├── App.jsx
+│   └── main.jsx
+├── .env.example
+├── .gitignore
+├── index.html
+├── package.json
+└── vite.config.js
+```
 
-## 📱 Live Demo
+## Getting Started
 
-Check out the live version: [https://shahnur07.github.io/Portfolio/portfolio.html](https://shahnur07.github.io/Portfolio/portfolio.html)
-
-## 🚀 Getting Started
-
-1. Clone the repository:
+1. **Install dependencies**:
    ```bash
-   git clone https://github.com/shahnur07/Portfolio.git
+   npm install
    ```
 
-2. Open `portfolio.html` in your browser to view locally.
+2. **Start the development server**:
+   ```bash
+   npm run dev
+   ```
 
-## 📂 Project Structure
+3. **Build for production**:
+   ```bash
+   npm run build
+   ```
 
-```
-Portfolio/
-├── portfolio.html    # Main HTML file
-├── style.css         # Stylesheet with responsive design
-├── script.js         # JavaScript for interactivity
-├── image/            # Image assets
-│   ├── favicon.png
-│   ├── myimage.JPG
-│   └── ...
-└── README.md         # This file
-```
+4. **Preview the production build locally**:
+   ```bash
+   npm run preview
+   ```
 
-## 🤝 Connect
+## Zipping to Share With Another Account (Important)
 
-- **LinkedIn**: [Shahnur Islam](https://www.linkedin.com/in/shahnur-islam-143b2b344/)
-- **GitHub**: [shahnur07](https://github.com/shahnur07)
-- **Instagram**: [shahnur_islam_07](https://www.instagram.com/shahnur_islam_07/)
+When zipping this folder to upload or transfer:
+- **Exclude** `node_modules/` and `dist/` (they are large and regenerated via `npm install` and `npm run build`).
+- Keep `package.json`, `package-lock.json`, `index.html`, `vite.config.js`, `.env.example`, `public/`, and `src/`.
 
-## 📄 License
+## Connecting Neon Postgres Later
 
-This project is open source and available under the [MIT License](LICENSE).
-
----
-
-⭐ If you like this portfolio, give it a star!
+Because browser-side React apps must not expose database connection strings (`DATABASE_URL`), connect Neon through a small server/serverless API (for example Vercel Functions, Netlify Functions, or an Express API):
+1. Create endpoints such as `GET /api/portfolio` (reading `projects` and `skills` from Neon) and `POST /api/contact` (saving messages to Neon).
+2. Set `VITE_PORTFOLIO_API_URL` and `VITE_CONTACT_API_URL` in `.env` (see `.env.example`).
+3. `src/services/portfolioService.js` will automatically use those endpoints without requiring component rewrites.
